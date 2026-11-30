@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Victoria's Secret & CBBE Model</title>
+    <style>
+        :root {
+            --primary: #d81b60;
+            --primary-light: #fce4ec;
+            --primary-dark: #ad1457;
+            --text-dark: #2c2c2c;
+            --text-muted: #5f6368;
+            --bg-body: #f8f9fa;
+            --bg-card: #ffffff;
+            --border-color: #e0e0e0;
+            --success: #2e7d32;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a1c28 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        header .case-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f8bbd0;
+            margin-bottom: 0.35rem;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Group Info Bar */
+        .group-bar {
+            background: var(--bg-card);
+            padding: 1.25rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid var(--primary);
+        }
+
+        .group-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .group-inputs input {
+            padding: 0.6rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .group-inputs input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .progress-wrapper {
+            min-width: 200px;
+            text-align: right;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+            flex: 1;
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            border-color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(216, 27, 96, 0.25);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Cards & Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .info-card {
+            background: #fdf6f8;
+            border: 1px solid #f8bbd0;
+            padding: 1.15rem;
+            border-radius: 8px;
+        }
+
+        .info-card strong {
+            color: var(--primary-dark);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .brief-box {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffb300;
+            padding: 1.25rem;
+            border-radius: 6px;
+            margin: 1.25rem 0;
+        }
+
+        /* Question Blocks */
+        .question-block {
+            background: #fafafa;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-label {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.6rem;
+            display: block;
+            color: #1a1a1a;
+        }
+
+        .prompt-list {
+            margin: 0.5rem 0 1rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 0.85rem;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.1);
+        }
+
+        /* Interactive Emotion Chips */
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .chip {
+            padding: 0.4rem 0.85rem;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            background: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .chip.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Sub-inputs for 3 recommendations */
+        .rec-grid {
+            display: grid;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .rec-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .rec-item label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        /* Radio decision */
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: white;
+            padding: 0.5rem 0.9rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.7rem 1.3rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #1b5e20;
+        }
+
+        /* Summary Presentation View */
+        .summary-card {
+            background: #f9f9f9;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .summary-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .summary-answer {
+            white-space: pre-wrap;
+            color: #333;
+        }
+
+        .empty-state {
+            color: #888;
+            font-style: italic;
+        }
+
+        .save-indicator {
+            font-size: 0.8rem;
+            color: var(--success);
+            font-weight: 600;
+            margin-top: 0.3rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="case-label">CASE STUDY</div>
+    <h1>Is Victoria's Secret Still the Ultimate Beauty and Fashion Brand?</h1>
+</header>
+
+<div class="container">
+    <!-- Group Details & Progress -->
+    <div class="group-bar">
+        <div class="group-inputs">
+            <input type="text" id="groupMembers" placeholder="Group Members (e.g., Sarah, Amir, Mei Ling)" oninput="saveData()">
+        </div>
+        <div class="progress-wrapper">
+            <div class="progress-text" id="progressText">Completion: 0 / 8 Questions</div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div class="save-indicator" id="saveIndicator">✓ Auto-saved in browser</div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('sec-overview', this)">1. Overview & Brief</button>
+        <button class="tab-btn" onclick="switchTab('sec-part-a', this)">2. Part A: Brand Judgments</button>
+        <button class="tab-btn" onclick="switchTab('sec-part-b', this)">3. Part B: Brand Feelings</button>
+        <button class="tab-btn" onclick="switchTab('sec-part-c', this)">4. Part C: Brand Challenge</button>
+        <button class="tab-btn" onclick="switchTab('sec-summary', this)">5. Presentation Summary</button>
+    </div>
+
+    <!-- SECTION 1: OVERVIEW & BRIEF -->
+    <div id="sec-overview" class="section active">
+        <h2>CBBE Framework: Step 3 – Brand Response (What about you?)</h2>
+        <p>Customers form opinions and judgments about a brand and constantly evaluate whether the brand is the best choice for them. Negative judgments can affect brand reputation, making it important for companies to respond to complaints and issues.</p>
+
+        <h3>Four Dimensions of Brand Judgments</h3>
+        <div class="grid-2">
+            <div class="info-card">
+                <strong>1. Quality</strong>
+                The brand's actual or perceived quality.
+            </div>
+            <div class="info-card">
+                <strong>2. Credibility</strong>
+                The brand's reputation, trustworthiness, and authenticity.
+            </div>
+            <div class="info-card">
+                <strong>3. Consideration</strong>
+                The brand's relevance to customers and whether they consider buying it.
+            </div>
+            <div class="info-card">
+                <strong>4. Superiority</strong>
+                The brand's position and unique advantage against competitors.
+            </div>
+        </div>
+
+        <h3>Background</h3>
+        <p>Victoria's Secret is a globally recognised fashion and lingerie brand traditionally associated with glamour, femininity, beauty and the iconic <strong>Victoria's Secret Angels</strong>.</p>
+        <p>Its fashion shows are more than fashion presentations—they are brand-building platforms that communicate the brand's identity, create emotional experiences and attract worldwide attention. The brand has also been evolving its approach to representation and customer engagement. Its <strong>2026 Fashion Show</strong> featured returning models, new faces, musical performances and the <em>Angels Among Us</em> docuseries, which followed aspiring models competing for the opportunity to become a Victoria's Secret Angel.</p>
+
+        <div class="brief-box">
+            <strong>📋 Your Consultancy Brief</strong>
+            <p style="margin-top: 0.5rem; margin-bottom: 0;">Imagine that Victoria's Secret has appointed your group as its <strong>brand management consultancy</strong>. The company wants to understand whether its fashion show strengthens its brand equity and whether its current brand image appeals to today's consumers. Your task is to analyse the fashion show using the CBBE model, focusing on <strong>Step 3 – Brand Response</strong>, and prepare your findings for a group presentation.</p>
+        </div>
+
+        <div class="nav-footer">
+            <span></span>
+            <button class="btn btn-primary" onclick="switchTabByIndex(1)">Start Part A: Brand Judgments →</button>
+        </div>
+    </div>
+
+    <!-- SECTION 2: PART A -->
+    <div id="sec-part-a" class="section">
+        <h2>Part A: Brand Judgments – What do customers think about Victoria's Secret?</h2>
+        <p>Discuss and record your group's analysis across the four dimensions of brand judgment.</p>
+
+        <div class="question-block">
+            <label class="question-label" for="q1">1. Quality: Does an impressive fashion show necessarily mean that customers will perceive the actual products as high quality?</label>
+            <textarea id="q1" placeholder="Discuss the link between theatrical runway production and actual product durability, fit, and comfort..." oninput="saveData()"></textarea>
+        </div>
+
+        <div class="question-block">
+            <label class="question-label" for="q2">2. Credibility: Does the brand appear authentic in its representation of women and beauty? Does the fashion show strengthen or weaken its reputation?</label>
+            <textarea id="q2" placeholder="Evaluate how consumers view Victoria's Secret's evolution and whether its messaging feels genuine..." oninput="saveData()"></textarea>
+        </div>
+
+        <div class="question-block">
+            <label class="question-label" for="q3">3. Consideration: Does the fashion show appeal to younger generations? Does the brand represent different body types, backgrounds and beauty standards?</label>
+            <textarea id="q3" placeholder="Consider Gen Z and Millennial expectations around inclusivity, diversity, and relatability..." oninput="saveData()"></textarea>
+        </div>
+
+        <div class="question-block">
+            <label class="question-label" for="q4">4. Superiority: What makes Victoria's Secret different from competitors such as SKIMS and Aerie? Does its iconic fashion show give it a competitive advantage?</label>
+            <textarea id="q4" placeholder="Compare VS's glamorous runway positioning against SKIMS' shapewear/modern aesthetic and Aerie's body-positive/unretouched approach..." oninput="saveData()"></textarea>
+        </div>
+
+        <div class="nav-footer">
+            <button class="btn btn-secondary" onclick="switchTabByIndex(0)">← Back to Overview</button>
+            <button class="btn btn-primary" onclick="switchTabByIndex(2)">Next: Part B – Brand Feelings →</button>
+        </div>
+    </div>
+
+    <!-- SECTION 3: PART B -->
+    <div id="sec-part-b" class="section">
+        <h2>Part B: Brand Feelings – What do customers feel about Victoria's Secret?</h2>
+        <p>Analyse the emotional reactions evoked by the Victoria's Secret Fashion Show across different audiences.</p>
+
+        <div class="question-block">
+            <label class="question-label" for="q5">5. What emotions does the fashion show create among viewers? Does it make consumers feel confident and empowered, or does it create unrealistic beauty expectations?</label>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.5rem;">Click the dominant emotions your group identifies to highlight them:</p>
+            <div class="chip-group" id="emotionChips">
+                <span class="chip" onclick="toggleChip(this)">✨ Excitement</span>
+                <span class="chip" onclick="toggleChip(this)">💡 Inspiration</span>
+                <span class="chip" onclick="toggleChip(this)">💪 Confidence</span>
+                <span class="chip" onclick="toggleChip(this)">👏 Admiration</span>
+                <span class="chip" onclick="toggleChip(this)">🤝 Belonging</span>
+                <span class="chip" onclick="toggleChip(this)">😔 Exclusion or Insecurity</span>
+            </div>
+            <textarea id="q5" placeholder="Explain why viewers experience these emotions and debate empowerment vs. unrealistic beauty standards..." oninput="saveData()"></textarea>
+        </div>
+
+        <div class="question-block">
+            <label class="question-label" for="q6">6. Does the fashion show create an emotional connection with different customer groups? Why might these groups have different emotional responses?</label>
+            <ul class="prompt-list">
+                <li>Young female consumers</li>
+                <li>Working professionals</li>
+                <li>Fashion enthusiasts</li>
+                <li>Existing Victoria's Secret customers</li>
+                <li>Consumers who prefer inclusive and body-positive brands</li>
+            </ul>
+            <textarea id="q6" placeholder="Break down how each customer segment reacts emotionally to the show and why their perspectives differ..." oninput="saveData()"></textarea>
+        </div>
+
+        <div class="nav-footer">
+            <button class="btn btn-secondary" onclick="switchTabByIndex(1)">← Back to Part A</button>
+            <button class="btn btn-primary" onclick="switchTabByIndex(3)">Next: Part C – Brand Challenge →</button>
+        </div>
+    </div>
+
+    <!-- SECTION 4: PART C -->
+    <div id="sec-part-c" class="section">
+        <h2>Part C: Brand Management Challenge</h2>
+        <p>Step into the shoes of Victoria's Secret's brand managers and make strategic recommendations.</p>
+
+        <div class="question-block">
+            <label class="question-label">7. If you were Victoria's Secret's brand manager, what three improvements would you recommend to make the brand more relevant to today's consumers?</label>
+            <div class="rec-grid">
+                <div class="rec-item">
+                    <label for="q7_1">Recommendation 1:</label>
+                    <textarea id="q7_1" style="min-height: 75px;" placeholder="Describe your first strategic improvement and its expected impact..." oninput="saveData()"></textarea>
+                </div>
+                <div class="rec-item">
+                    <label for="q7_2">Recommendation 2:</label>
+                    <textarea id="q7_2" style="min-height: 75px;" placeholder="Describe your second strategic improvement and its expected impact..." oninput="saveData()"></textarea>
+                </div>
+                <div class="rec-item">
+                    <label for="q7_3">Recommendation 3:</label>
+                    <textarea id="q7_3" style="min-height: 75px;" placeholder="Describe your third strategic improvement and its expected impact..." oninput="saveData()"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <label class="question-label" for="q8">8. Should Victoria's Secret continue investing heavily in its iconic fashion show, or should it redirect its marketing budget towards other brand-building activities (e.g., social media campaigns, influencer marketing, customer experiences)? Explain your decision.</label>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="budgetDecision" value="Continue investing heavily in the Fashion Show" onchange="saveData()"> Continue Fashion Show Investment</label>
+                <label class="radio-option"><input type="radio" name="budgetDecision" value="Redirect budget to digital, influencers & customer experience" onchange="saveData()"> Redirect Budget to Other Activities</label>
+                <label class="radio-option"><input type="radio" name="budgetDecision" value="Hybrid / Reimagined Fashion Show + Digital Strategy" onchange="saveData()"> Hybrid Approach</label>
+            </div>
+            <textarea id="q8" placeholder="Justify your strategic budget allocation decision with clear marketing reasoning..." oninput="saveData()"></textarea>
+        </div>
+
+        <div class="nav-footer">
+            <button class="btn btn-secondary" onclick="switchTabByIndex(2)">← Back to Part B</button>
+            <button class="btn btn-success" onclick="switchTabByIndex(4)">View Presentation Summary →</button>
+        </div>
+    </div>
+
+    <!-- SECTION 5: PRESENTATION SUMMARY -->
+    <div id="sec-summary" class="section">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+            <h2 style="margin-bottom: 0; border: none;">Group Presentation Summary</h2>
+            <div class="action-buttons" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="downloadReport()">⬇ Download Answers (.txt)</button>
+                <button class="btn btn-secondary" style="color: #b71c1c;" onclick="resetAll()">Reset Form</button>
+            </div>
+        </div>
+        <p style="color: var(--text-muted);">Review your group's consolidated findings below before presenting to the class.</p>
+
+        <div id="summaryContainer"></div>
+
+        <div class="nav-footer">
+            <button class="btn btn-secondary" onclick="switchTabByIndex(3)">← Back to Part C</button>
+            <span></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const tabIds = ['sec-overview', 'sec-part-a', 'sec-part-b', 'sec-part-c', 'sec-summary'];
+
+    function switchTab(sectionId, btnElement) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(sectionId).classList.add('active');
+        if (btnElement) {
+            btnElement.classList.add('active');
+        } else {
+            const idx = tabIds.indexOf(sectionId);
+            document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+        }
+
+        if (sectionId === 'sec-summary') {
+            renderSummary();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTabByIndex(index) {
+        switchTab(tabIds[index], null);
+    }
+
+    function toggleChip(chip) {
+        chip.classList.toggle('selected');
+        saveData();
+    }
+
+    function getSelectedEmotions() {
+        const selected = [];
+        document.querySelectorAll('#emotionChips .chip.selected').forEach(c => {
+            selected.push(c.textContent.trim());
+        });
+        return selected;
+    }
+
+    function getBudgetDecision() {
+        const checked = document.querySelector('input[name="budgetDecision"]:checked');
+        return checked ? checked.value : '';
+    }
+
+    function updateProgress() {
+        let completed = 0;
+        if (document.getElementById('q1').value.trim()) completed++;
+        if (document.getElementById('q2').value.trim()) completed++;
+        if (document.getElementById('q3').value.trim()) completed++;
+        if (document.getElementById('q4').value.trim()) completed++;
+        if (document.getElementById('q5').value.trim()) completed++;
+        if (document.getElementById('q6').value.trim()) completed++;
+        if (
+            document.getElementById('q7_1').value.trim() ||
+            document.getElementById('q7_2').value.trim() ||
+            document.getElementById('q7_3').value.trim()
+        ) completed++;
+        if (document.getElementById('q8').value.trim()) completed++;
+
+        document.getElementById('progressText').textContent = `Completion: ${completed} / 8 Questions`;
+        document.getElementById('progressFill').style.width = `${(completed / 8) * 100}%`;
+    }
+
+    function saveData() {
+        const data = {
+            groupMembers: document.getElementById('groupMembers').value,
+            q1: document.getElementById('q1').value,
+            q2: document.getElementById('q2').value,
+            q3: document.getElementById('q3').value,
+            q4: document.getElementById('q4').value,
+            q5: document.getElementById('q5').value,
+            q6: document.getElementById('q6').value,
+            q7_1: document.getElementById('q7_1').value,
+            q7_2: document.getElementById('q7_2').value,
+            q7_3: document.getElementById('q7_3').value,
+            q8: document.getElementById('q8').value,
+            emotions: getSelectedEmotions(),
+            budgetDecision: getBudgetDecision()
+        };
+        localStorage.setItem('vs_cbbe_case_study', JSON.stringify(data));
+        updateProgress();
+
+        const indicator = document.getElementById('saveIndicator');
+        indicator.style.opacity = '1';
+        clearTimeout(window.saveTimeout);
+        window.saveTimeout = setTimeout(() => {
+            indicator.style.opacity = '0';
+        }, 1500);
+    }
+
+    function loadData() {
+        const raw = localStorage.getItem('vs_cbbe_case_study');
+        if (!raw) return;
+        try {
+            const data = JSON.parse(raw);
+            document.getElementById('groupMembers').value = data.groupMembers || '';
+            document.getElementById('q1').value = data.q1 || '';
+            document.getElementById('q2').value = data.q2 || '';
+            document.getElementById('q3').value = data.q3 || '';
+            document.getElementById('q4').value = data.q4 || '';
+            document.getElementById('q5').value = data.q5 || '';
+            document.getElementById('q6').value = data.q6 || '';
+            document.getElementById('q7_1').value = data.q7_1 || '';
+            document.getElementById('q7_2').value = data.q7_2 || '';
+            document.getElementById('q7_3').value = data.q7_3 || '';
+            document.getElementById('q8').value = data.q8 || '';
+
+            if (Array.isArray(data.emotions)) {
+                document.querySelectorAll('#emotionChips .chip').forEach(chip => {
+                    if (data.emotions.includes(chip.textContent.trim())) {
+                        chip.classList.add('selected');
+                    }
+                });
+            }
+
+            if (data.budgetDecision) {
+                document.querySelectorAll('input[name="budgetDecision"]').forEach(radio => {
+                    if (radio.value === data.budgetDecision) {
+                        radio.checked = true;
+                    }
+                });
+            }
+            updateProgress();
+        } catch (e) {
+            console.error('Error loading saved data', e);
+        }
+    }
+
+    function formatAnswer(text) {
+        return text && text.trim()
+            ? `<div class="summary-answer">${escapeHtml(text.trim())}</div>`
+            : `<div class="empty-state">No response entered yet.</div>`;
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;")
+                  .replace(/</g, "&lt;")
+                  .replace(/>/g, "&gt;")
+                  .replace(/"/g, "&quot;")
+                  .replace(/'/g, "&#039;");
+    }
+
+    function renderSummary() {
+        const groupMembers = document.getElementById('groupMembers').value.trim() || 'Not specified';
+        const emotions = getSelectedEmotions();
+        const decision = getBudgetDecision();
+
+        const r1 = document.getElementById('q7_1').value.trim();
+        const r2 = document.getElementById('q7_2').value.trim();
+        const r3 = document.getElementById('q7_3').value.trim();
+        const q7Combined = [
+            r1 ? `1. ${r1}` : '',
+            r2 ? `2. ${r2}` : '',
+            r3 ? `3. ${r3}` : ''
+        ].filter(Boolean).join('\n\n');
+
+        const html = `
+            <div class="info-card" style="margin-bottom: 1.5rem;">
+                <strong>Group Members</strong>
+                <span>${escapeHtml(groupMembers)}</span>
+            </div>
+
+            <h3>Part A: Brand Judgments</h3>
+            <div class="summary-card">
+                <h4>1. Quality</h4>
+                ${formatAnswer(document.getElementById('q1').value)}
+            </div>
+            <div class="summary-card">
+                <h4>2. Credibility</h4>
+                ${formatAnswer(document.getElementById('q2').value)}
+            </div>
+            <div class="summary-card">
+                <h4>3. Consideration</h4>
+                ${formatAnswer(document.getElementById('q3').value)}
+            </div>
+            <div class="summary-card">
+                <h4>4. Superiority (vs. SKIMS & Aerie)</h4>
+                ${formatAnswer(document.getElementById('q4').value)}
+            </div>
+
+            <h3>Part B: Brand Feelings</h3>
+            <div class="summary-card">
+                <h4>5. Viewer Emotions & Beauty Expectations</h4>
+                ${emotions.length ? `<p style="margin-bottom:0.5rem;"><strong>Selected Emotions:</strong> ${escapeHtml(emotions.join(', '))}</p>` : ''}
+                ${formatAnswer(document.getElementById('q5').value)}
+            </div>
+            <div class="summary-card">
+                <h4>6. Emotional Connection Across Customer Groups</h4>
+                ${formatAnswer(document.getElementById('q6').value)}
+            </div>
+
+            <h3>Part C: Brand Management Challenge</h3>
+            <div class="summary-card">
+                <h4>7. Three Strategic Recommendations</h4>
+                ${formatAnswer(q7Combined)}
+            </div>
+            <div class="summary-card">
+                <h4>8. Marketing Budget Allocation Decision</h4>
+                ${decision ? `<p style="margin-bottom:0.5rem;"><strong>Selected Strategy:</strong> ${escapeHtml(decision)}</p>` : ''}
+                ${formatAnswer(document.getElementById('q8').value)}
+            </div>
+        `;
+        document.getElementById('summaryContainer').innerHTML = html;
+    }
+
+    function downloadReport() {
+        const groupMembers = document.getElementById('groupMembers').value.trim() || 'Not specified';
+        const emotions = getSelectedEmotions().join(', ') || 'None selected';
+        const decision = getBudgetDecision() || 'Not selected';
+
+        const content = [
+            "CASE STUDY: IS VICTORIA'S SECRET STILL THE ULTIMATE BEAUTY AND FASHION BRAND?",
+            "CBBE Model: Step 3 - Brand Response",
+            "==========================================================================",
+            `Group Members: ${groupMembers}`,
+            "",
+            "PART A: BRAND JUDGMENTS",
+            "1. Quality:",
+            document.getElementById('q1').value.trim() || "[No response]",
+            "",
+            "2. Credibility:",
+            document.getElementById('q2').value.trim() || "[No response]",
+            "",
+            "3. Consideration:",
+            document.getElementById('q3').value.trim() || "[No response]",
+            "",
+            "4. Superiority:",
+            document.getElementById('q4').value.trim() || "[No response]",
+            "",
+            "PART B: BRAND FEELINGS",
+            `5. Viewer Emotions (Highlighted: ${emotions}):`,
+            document.getElementById('q5').value.trim() || "[No response]",
+            "",
+            "6. Emotional Connection Across Customer Groups:",
+            document.getElementById('q6').value.trim() || "[No response]",
+            "",
+            "PART C: BRAND MANAGEMENT CHALLENGE",
+            "7. Three Strategic Recommendations:",
+            `   1) ${document.getElementById('q7_1').value.trim() || "[No response]"}`,
+            `   2) ${document.getElementById('q7_2').value.trim() || "[No response]"}`,
+            `   3) ${document.getElementById('q7_3').value.trim() || "[No response]"}`,
+            "",
+            `8. Marketing Budget Decision (${decision}):`,
+            document.getElementById('q8').value.trim() || "[No response]"
+        ].join("\n");
+
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Victorias_Secret_Case_Study.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function resetAll() {
+        if (confirm("Are you sure you want to clear all entered answers?")) {
+            localStorage.removeItem('vs_cbbe_case_study');
+            document.querySelectorAll('input[type="text"], textarea').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelectorAll('.chip').forEach(el => el.classList.remove('selected'));
+            updateProgress();
+            renderSummary();
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadData);
+</script>
+
+</body>
+</html>
